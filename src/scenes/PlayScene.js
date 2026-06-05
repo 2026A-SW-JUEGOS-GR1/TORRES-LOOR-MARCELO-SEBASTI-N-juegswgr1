@@ -5,6 +5,10 @@ export default class PlayScene extends Phaser.Scene {
 
   create() {
     this.add.image(400, 300, 'bg_level');
+
+    this.music = this.sound.add('bgm', { loop: true, volume: 0.5 });
+    this.music.play();
+
     this.score = 0;
     this.scoreText = this.add.text(16, 16, 'Score: 0', {
       fontSize: '32px',
@@ -83,6 +87,7 @@ export default class PlayScene extends Phaser.Scene {
 
   collectSoldier(player, soldier) {
     soldier.destroy();
+    this.sound.play('collect');
     this.score += 10;
     this.scoreText.setText('Score: ' + this.score);
 

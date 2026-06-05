@@ -5,6 +5,9 @@ export default class BootScene extends Phaser.Scene {
 
   preload() {
     this.load.image('halloween_tileset', 'assets/images/halloween_tileset.png');
+    this.load.image('bg_level', 'assets/images/400B.png');
+    this.load.audio('bgm', 'assets/audio/bgm.mp3');
+    this.load.audio('collect', 'assets/audio/collect.wav');
 
     this.load.spritesheet('orc_sprite', 'assets/images/orc_sprite.png', {
       frameWidth: 100,
