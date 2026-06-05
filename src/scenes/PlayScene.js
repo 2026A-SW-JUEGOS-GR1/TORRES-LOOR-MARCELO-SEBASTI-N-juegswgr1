@@ -92,7 +92,11 @@ export default class PlayScene extends Phaser.Scene {
     this.scoreText.setText('Score: ' + this.score);
 
     if (this.score >= 30) {
-      this.scene.start('EndScene', { score: this.score });
+      this.music.stop();
+      this.sound.play('victory');
+      this.time.delayedCall(2000, () => {
+        this.scene.start('EndScene', { score: this.score });
+      });
     }
   }
 }
