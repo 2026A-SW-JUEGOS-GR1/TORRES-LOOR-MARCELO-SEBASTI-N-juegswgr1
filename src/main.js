@@ -9,10 +9,7 @@ const config = {
   height: 600,
   physics: {
     default: 'arcade',
-    arcade: {
-      gravity: { y: 0 },
-      debug: true,
-    },
+    arcade: { gravity: { y: 0 }, debug: false }
   },
   scene: [BootScene, MenuScene, PlayScene, EndScene],
 };
