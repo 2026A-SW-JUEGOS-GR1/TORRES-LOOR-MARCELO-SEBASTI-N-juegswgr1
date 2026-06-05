@@ -10,6 +10,7 @@ export default class MenuScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     this.input.keyboard.once('keydown-SPACE', () => {
+      this.sound.stopAll();
       this.scene.start('PlayScene');
     });
   }

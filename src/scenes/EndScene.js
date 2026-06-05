@@ -22,6 +22,7 @@ export default class EndScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     this.input.keyboard.once('keydown-R', () => {
+      this.sound.stopAll();
       this.scene.start('MenuScene');
     });
   }
