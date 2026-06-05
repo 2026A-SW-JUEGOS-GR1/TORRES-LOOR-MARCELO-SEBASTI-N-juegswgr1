@@ -8,12 +8,27 @@ export default class PlayScene extends Phaser.Scene {
 
     this.music = this.sound.add('bgm', { loop: true, volume: 0.5 });
     this.music.play();
+    this.levelEnded = false;
 
     this.score = 0;
     this.scoreText = this.add.text(16, 16, 'Score: 0', {
       fontSize: '32px',
       fill: '#fff',
       backgroundColor: '#000',
+    });
+
+    this.initialTime = 20;
+    this.timeText = this.add.text(600, 16, 'Tiempo: 20', {
+      fontSize: '32px',
+      fill: '#ff0',
+      backgroundColor: '#000',
+    });
+
+    this.time.addEvent({
+      delay: 1000,
+      callback: this.onTimerTick,
+      callbackScope: this,
+      loop: true,
     });
 
     this.player = this.physics.add.sprite(400, 500, 'orc_sprite');
@@ -66,6 +81,12 @@ export default class PlayScene extends Phaser.Scene {
   }
 
   update() {
+    if (this.levelEnded) {
+      this.player.setVelocity(0);
+      this.player.anims.stop();
+      return;
+    }
+
     this.player.setVelocity(0);
 
     if (this.cursors.left.isDown) {
@@ -85,17 +106,38 @@ export default class PlayScene extends Phaser.Scene {
     }
   }
 
+  onTimerTick() {
+    if (this.levelEnded) {
+      return;
+    }
+
+    this.initialTime -= 1;
+    this.timeText.setText('Tiempo: ' + this.initialTime);
+
+    if (this.initialTime <= 0) {
+      this.levelEnded = true;
+      this.music.stop();
+      this.sound.stopAll();
+      this.scene.start('EndScene', { score: this.score, win: false });
+    }
+  }
+
   collectSoldier(player, soldier) {
+    if (this.levelEnded) {
+      return;
+    }
+
     soldier.destroy();
     this.sound.play('collect');
     this.score += 10;
     this.scoreText.setText('Score: ' + this.score);
 
     if (this.score >= 30) {
+      this.levelEnded = true;
       this.music.stop();
       this.sound.play('victory');
       this.time.delayedCall(2000, () => {
-        this.scene.start('EndScene', { score: this.score });
+        this.scene.start('EndScene', { score: this.score, win: true });
       });
     }
   }
